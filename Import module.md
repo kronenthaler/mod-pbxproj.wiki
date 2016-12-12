@@ -11,7 +11,7 @@ To not break one of the most commonly used integrations of this module, there is
 
 Copy the file `mod_pbxproj.py` into your project. On your post build script import:
 
-```
+```python
 from mod_pbxproj import XcodeProject
 ```
 _Note: This script internally will import the pbxproj module into your script_
@@ -20,6 +20,6 @@ _Note: This script internally will import the pbxproj module into your script_
 
 If you installed the module using `pip` or `setup.py` script, the module will be available for you already. Simply import the module into your script:
 
-```
+```python
 from pbxproj import XcodeProject
 ```

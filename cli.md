@@ -3,7 +3,7 @@
 This repository allows you to use the project as a CLI tool or as python module inside your script.
 If you clone the repository you can execute the CLI, you need to navigate to the repository folder first. Once there, you can execute the CLI version with:
 
-```
+```bash
 python -m pbxproj <args>
 ```
 

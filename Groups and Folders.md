@@ -9,7 +9,7 @@ On the other hand, references are a physical representation of your folder struc
 ## Create or get a group
 You can search or create them if they don't exists with a single method call:
 
-```
+```python
 group = project.get_or_create_group('my folder')
 ```
 
@@ -21,13 +21,13 @@ The function requires a `name` and 2 optional parameters:
 ## Create groups recursively
 This will recursively create groups and add the directory's contents to the project. You can optionally turn off the recursion.
 
-```
+```python
 project.add_folder('/path/to/folder')
 ```
 
 You can supply an array of regular expressions for files you want to skip. This won't add any pdfs or mdown files found as it recurses.
 
-```
+```python
 project.add_folder('/path/to/folder', excludes=["^.*\.mdown$", "^.*\.pdf$"])
 ```
 
@@ -42,7 +42,7 @@ Other optional parameters of this function:
 ## Remove group by ID
 You need to have the ID of the group. The ID is a string of hexadecimal of 24 characters
 
-```
+```python
 project.remove_group('AF62C671190997D50075DD39')
 ```
 
@@ -53,7 +53,7 @@ Optionally, you can remove everything recursively
 ## Remove group by name
 You can remove the group by it's human-readable name. 
 
-```
+```python
 project.remove_group_by_name('Classes')
 ```
 

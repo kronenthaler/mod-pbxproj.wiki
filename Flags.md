@@ -11,13 +11,13 @@ All methods to add a flag have a remove counterpart. All the _remove_ methods ha
 
 To add a flag value, you can use the following:
 
-```
+```python
 project.add_flags('myflag', 'value1')
 project.add_flags('myflag', 'value2')
 ```
 or 
 
-```
+```python
 project.add_flags('myflag', ['value1', 'value2'])
 ```
 Both commands are equivalent.
@@ -39,13 +39,13 @@ There are 2 very common kinds of flags and to reduce problems some aliases have 
 ### Compiler flags
 Compiler flags are passed as they are defined down to the C compiler. If you want to enable/disable or define something you have to format your flag as the compiler expects it.
 
-```
+```python
 project.add_other_cflags('-DDEBUG=1')
 ```
 
 or 
 
-```
+```python
 project.add_other_cflags(['-DDEBUG=1', '-DLOG=OFF'])
 ```
 
@@ -54,13 +54,13 @@ project.add_other_cflags(['-DDEBUG=1', '-DLOG=OFF'])
 ### Linker flags
 Linker flags are passed as they are defined to the linker. If you want to enable/disable or define something you have to format your flag as the compiler expects it.
 
-```
+```python
 project.add_other_ldflags('-ObjC')
 ```
 
 or
 
-```
+```python
 project.add_other_ldflags(['-ObjC', '-all_load', '-fobjc-arc'])
 ```
 
@@ -69,7 +69,7 @@ project.add_other_ldflags(['-ObjC', '-all_load', '-fobjc-arc'])
 ### Per-file flags
 Individual build file objects returned by `project.get_build_files_for_file` contain a method called `add_compiler_flag`. Here is an example of a function which uses this to disable ARC for a specific file:
 
-```
+```python
 def disableArc(filePath):
     fileId = project.get_file_id_by_path(filePath)
     files = project.get_build_files_for_file(fileId)
@@ -82,7 +82,7 @@ disableArc('Libraries/Plugins/iOS/JSONKit.m')
 ## Run Script
 Allows to create a Run Script Phase to be executed when the target is getting built.
 
-```
+```python
 project.add_run_script('ls -l .')
 ```
 
@@ -94,13 +94,13 @@ Optional parameters:
 ## Search paths 
 Search paths allows to instruct the compiler and the linker where to find certain kinds of items (headers, frameworks and libraries) 
 
-```
+```python
 project.add_search_paths('HEADER_SEARCH_PATHS', 'mypath')
 project.add_search_paths('HEADER_SEARCH_PATHS', 'mypath2')
 ```
 or
 
-```
+```python
 project.add_search_paths('HEADER_SEARCH_PATHS', ['mypath', 'mypath2'])
 ```
 
@@ -115,12 +115,12 @@ As with the normal flags, some aliases are provided for simplicity
 ### Header search paths
 This allows to modify directly the headers search path flag.
 
-```
+```python
 project.add_header_search_paths('.')
 ```
 
 or 
-```
+```python
 project.add_header_search_paths(['.', 'headers'])
 ```
 
@@ -129,12 +129,12 @@ project.add_header_search_paths(['.', 'headers'])
 ### Framework search paths
 This allows to modify directly the framework search path flag.
 
-```
+```python
 project.add_framework_search_paths('.')
 ```
 
 or 
-```
+```python
 project.add_framework_search_paths(['.', 'frameworks'])
 ```
 
@@ -143,12 +143,12 @@ project.add_framework_search_paths(['.', 'frameworks'])
 ### Library search paths
 This allows to modify directly the framework search path flag.
 
-```
+```python
 project.add_library_search_paths('.')
 ```
 
 or 
-```
+```python
 project.add_library_search_paths(['.', 'libraries'])
 ```
 
@@ -163,7 +163,7 @@ mandatory. Contrariwise, in xcode 8< `provisioning_profile_uuid becomes` mandato
 
 To add the code sign information to the project and creates the appropriate flags in the configuration use:
 
-```
+```python
 project.add_code_sign('iPhone Distribution[: <Company name> (MAAYFEXXXX)]', 
 						  'MAAYFEXXXX', 
 						  '6f1ffc4d-xxxx-xxxx-xxxx-6dc186280e1e', 

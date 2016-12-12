@@ -5,7 +5,7 @@ Files are what allow Xcode to build a functional app. Xcode considers certain sp
 ## Add files
 To add new files to your project execute:
 
-```
+```python
 project.add_file('my folder/file.m', force=False)
 ```
 
@@ -27,7 +27,7 @@ Libraries and Frameworks are the second most common assets added to a project. T
 
 To add a system framework:
 
-```
+```python
 file_options = FileOptions(weak=True)
 project.add_file('System/Library/Frameworks/AdSupport.framework', parent=frameworks, tree='SDKROOT', force=False, file_options=file_options)
 ```
@@ -38,7 +38,7 @@ System libraries reside under the `SDKROOT` as well but in a different path `usr
 
 To add a 3rd party framework:
 
-```
+```python
 file_options = FileOptions(weak=True)
 project.add_file('Libraries/MyFramework.framework', parent=frameworks, force=False, file_options=file_options)
 ```
@@ -49,7 +49,7 @@ This will look up for the framework under the tree `SOURCE_ROOT` a.k.a. the proj
 ## Remove files by ID
 You need to have the ID of the file. The ID is a string of hexadecimal of 24 characters
 
-```
+```python
 project.remove_file_by_id('AF62C671190997D50075DD39')
 ```
 
@@ -60,7 +60,7 @@ Optional parameters:
 ## Remove files by path
 You can remove files by their physical path relative to the group. For instance, imagine 'Classes/Module/Header.h', if all groups are created properly to match the physical structure, you have to delete the file using: "Header.h". Au contraire, if the groups don't match the physical structure, you have to use the real relative path: 'Module/Header.h' or 'Classes/Module/Header.h' depending on the parent group.
 
-```
+```python
 project.remove_files_by_path('Header.h')
 ```
 
