@@ -1,5 +1,4 @@
 # pbxproj
---
 
 * [Installation](./installation)
 * [CLI](./cli)
@@ -30,3 +29,4 @@
             * [Framework search paths](./flags#framework-search-paths)
             * [Library search paths](./flags#library-search-paths)
         * [Add code sign](./flags#add-code-sign)
+* [Deprecations](./Deprecations)

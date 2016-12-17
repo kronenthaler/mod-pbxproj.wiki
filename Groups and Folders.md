@@ -1,5 +1,5 @@
 # Groups and Folders
---
+
 Xcode handles folders in 2 different levels: groups and references. 
 
 Groups are logical folders that allow to organized your project but it might not reflect the actual folder structure of the files in it. Groups appear in Xcode as yellow folder icons in the project navigator. 

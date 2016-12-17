@@ -1,5 +1,4 @@
 # Installation
---
 
 ## Using pip
 You can install this project directly without cloning it by executing:

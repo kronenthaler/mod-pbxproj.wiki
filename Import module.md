@@ -1,5 +1,4 @@
 # Import module
---
 
 There are 2 ways to import this python module. Originally this project was a single file monolithic file, which was particularly handy to include in Unity3d projects. However, codewise, the implementation was not maintainable. 
 
