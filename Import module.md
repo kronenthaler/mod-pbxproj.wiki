@@ -1,5 +1,3 @@
-# Import module
-
 There are 2 ways to import this python module. Originally this project was a single file monolithic file, which was particularly handy to include in Unity3d projects. However, codewise, the implementation was not maintainable. 
 
 After version 2.0.0, the code was refactored and split into multiple files, making the code much more maintainable, testable and easy to understand, with the downside that the module now needs to be installed or clone entirely into your project.

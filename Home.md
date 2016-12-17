@@ -1,5 +1,3 @@
-# pbxproj
-
 * [Installation](./installation)
 * [CLI](./cli)
 * [Basic usage](#basic-usage)

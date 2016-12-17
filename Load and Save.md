@@ -1,5 +1,3 @@
-# Load & Save
-
 Before starting any manipulation, you need to load the Xcode project file into an objcet that can be manipulated. And to allow the changes made, the project has to be saved back. This is what section will teach you how to do.
 
 

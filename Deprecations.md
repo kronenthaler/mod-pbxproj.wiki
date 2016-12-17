@@ -1,5 +1,3 @@
-# Deprecations
-
 Moving from version 1.3.1 to 2.0.0 some major changes were introduced. Some of this changes made existing API obsolete, some of this changes were made to make the API clearer (private/public) and some changes were made to remove ambiguous implementations.
 For some of the changes mentioned above there are alternatives, in some cases, the new API is simply more powerful and but the old API is kept as a **temporary** backwards-compatible solution. 
 
