@@ -9,7 +9,8 @@ sudo pip install pbxproj
 You need to clone this repository, open a terminal and go to the folder and execute:
 
 ```
-git clone https://github.com/kronenthaler/pbxproj.git
+git clone https://github.com/kronenthaler/mod-pbxproj.git
+cd mod-pbxproj
 sudo python setup.py install
 ```
 
