@@ -7,7 +7,7 @@ To add new files to your project execute:
 project.add_file('my folder/file.m', force=False)
 ```
 
-This method contains the following optional paramters:
+This method contains the following optional parameters:
 
 * `parent`: PBXGroup object, the group reference under the file will be listed in the project. None means Project Root.
 * `tree`: String, indicating what filesystem should be used as a root. By default SOURCE_ROOT is used, meaning this project folder.
@@ -68,4 +68,29 @@ Optional parameters:
 * `tree`: String, tree that should match the path. By default the tree is `SOURCE_ROOT`
 
 _Warning: if multiple files match the path all of them will be removed from the project, use the tree and target parameters to narrow the search_
+
+## Add xcodeproj
+Sometimes you have 2 xcode projects that depend on one another. In this cases, to simplify the compilation process, one contains the other and links to its products. In this way, only one project is open, and the compilation can happen in a single place.
+
+With pbproj, you can add another xcodeproj file into the currently opened project with the following command:
+```python
+project.add_project('path/to/project.xcodeproj', force=False)
+```
+
+This method contains the following optional parameters:
+
+* `parent`: PBXGroup object, the group reference under the file will be listed in the project. None means Project Root.
+* `tree`: String, indicating what filesystem should be used as a root. By default SOURCE_ROOT is used, meaning this project folder.
+* `target_name`: String, Target name that will include the new file added. By default, the file added is included in all targets.
+* `force`: Boolean, adds the file without checking for its existance first. By default, files are forced to be added (backwards compatibility), but it is recommended to not add files if they already exists.
+* `file_options`: FileOptions object. Contains file specific flags to be consider when the file is being added.
+	* `create_build_files`: Boolean, add this files to the build phase. By default, all files are added to the build 	phase.
+	* `weak`: Boolean, link the file as a required or weak reference. Only applies to frameworks and libraries.
+	* `ignore_unknown_type`: Boolean, when adding files that are unknown to the project an error is reported. That check can be overruled with this flag. Using this flag may lead to unexpected behaviors.
+	* `embed_framework`: Boolean, when a framework is being added, embed the binary in the final app.
+	* `code_sign_on_copy`: Boolean, force the framework to be code signed when copied to the final app.
+	
+Pbxproj will open the given project, will find the products of that project and will link any framework/library and copy any bundle product automatically.
+If you don't want to link/copy the products at the moment, you can use the `FileOption.create_build_files` set to `False`.
+
 

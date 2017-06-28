@@ -16,6 +16,7 @@
 		* [Add a library/framework](./files#add-a-libraryframework)
 		* [Remove files by ID](./files#remove-files-by-id)
 		* [Remove files by path](./files#remove-files-by-path)
+		* [Add another xcodeproj as dependency](./files#add-xcodeproj)
 	* [Flags](./flags)
         * [Flags](./flags#flags)
             * [Compiler flags](./flags#compiler-flags)
