@@ -22,7 +22,7 @@ Both commands are equivalent.
 
 Optional parameters:
 
-* `target_name`: String, name of the target to add the flag to. If none is provided, the flags are added to all targets.
+* `target_name`: String or list of String, name(s) of the target to add the flag to. If none is provided, the flags are added to all targets.
 * `configuration_name`: String, name of the configuration to add the flag to. If none is provided, the flags are added to all configurations.
 
 _Note:_ notice that with target and configuration are 4 possible combinations:

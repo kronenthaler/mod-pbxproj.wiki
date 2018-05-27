@@ -11,7 +11,7 @@ This method contains the following optional parameters:
 
 * `parent`: PBXGroup object, the group reference under the file will be listed in the project. None means Project Root.
 * `tree`: String, indicating what filesystem should be used as a root. By default SOURCE_ROOT is used, meaning this project folder.
-* `target_name`: String, Target name that will include the new file added. By default, the file added is included in all targets.
+* `target_name`: String or list of String, Target name(s) that will include the new file added. By default, the file added is included in all targets.
 * `force`: Boolean, adds the file without checking for its existance first. By default, files are forced to be added (backwards compatibility), but it is recommended to not add files if they already exists.
 * `file_options`: FileOptions object. Contains file specific flags to be consider when the file is being added.
   * `create_build_files`: Boolean, add this files to the build phase. By default, all files are added to the build 	phase.
@@ -54,7 +54,7 @@ project.remove_file_by_id('AF62C671190997D50075DD39')
 
 Optional parameters:
 
-* `target_name`: String, remove the file from the specified target name only. By default, the file is removed from all targets.
+* `target_name`: String or list of String, Target name(s) to remove the file from the specified target name(s) only. By default, the file is removed from all targets.
 
 ## Remove files by path
 You can remove files by their physical path relative to the group. For instance, imagine 'Classes/Module/Header.h', if all groups are created properly to match the physical structure, you have to delete the file using: "Header.h". Au contraire, if the groups don't match the physical structure, you have to use the real relative path: 'Module/Header.h' or 'Classes/Module/Header.h' depending on the parent group.
@@ -65,7 +65,7 @@ project.remove_files_by_path('Header.h')
 
 Optional parameters:
 
-* `target_name`: String, remove the file from the specified target name only. By default, the file is removed from all targets.
+* `target_name`: String or list of String, Target name(s) to remove the file from the specified target name(s) only. By default, the file is removed from all targets.
 * `tree`: String, tree that should match the path. By default the tree is `SOURCE_ROOT`
 
 _Warning: if multiple files match the path all of them will be removed from the project, use the tree and target parameters to narrow the search_
@@ -82,7 +82,7 @@ This method contains the following optional parameters:
 
 * `parent`: PBXGroup object, the group reference under the file will be listed in the project. None means Project Root.
 * `tree`: String, indicating what filesystem should be used as a root. By default SOURCE_ROOT is used, meaning this project folder.
-* `target_name`: String, Target name that will include the new file added. By default, the file added is included in all targets.
+* `target_name`: String or list of String, Target name(s), that will include the new file added. By default, the file added is included in all targets.
 * `force`: Boolean, adds the file without checking for its existance first. By default, files are forced to be added (backwards compatibility), but it is recommended to not add files if they already exists.
 * `file_options`: FileOptions object. Contains file specific flags to be consider when the file is being added.
 	* `create_build_files`: Boolean, add this files to the build phase. By default, all files are added to the build 	phase.

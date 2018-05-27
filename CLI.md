@@ -39,7 +39,8 @@ You can add or delete files using the `file` subcommand.
 
 ```
 usage:
-    pbxproj file [options] <project> <path> [(--weak | -w)]
+    pbxproj file [options] <project> <path> [--target <target>...]
+                                            [(--weak | -w)]
                                             [(--no-embed | -E)]
                                             [(--sign-on-copy | -s)]
                                             [(--ignore-unknown-types | -i)]
@@ -81,7 +82,7 @@ You can add or delete flags on targets and configurations using the `flag` subco
 
 ```
 usage:
-    pbxproj flag [options] <project> [--] (<flag_name> <flag_value>)...
+    pbxproj flag [options] <project> [--target <target>...] [--] (<flag_name> <flag_value>)...
     pbxproj flag [options] (--delete | -D) <project> [--] (<flag_name> <flag_value>)...
 
 positional arguments:
@@ -130,7 +131,8 @@ You can add entire folders in one go, and replicate the structure as a group str
 
 ```
 usage:
-    pbxproj folder [options] <project> <path> [--exclude <regex>...]
+    pbxproj folder [options] <project> <path> [--target <target>...]
+                                              [--exclude <regex>...]
                                               [(--recursive | -r)]
                                               [(--no-create-groups | -G)]
                                               [(--weak | -w)]
