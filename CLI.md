@@ -27,6 +27,7 @@ options:
     -h, --help          This message
 
 commands:
+    show                Displays information about the project targets
     file                Manipulates files on a project
     flag                Manipulates compilation flags on the project
     folder              Manipulates folders or groups on a project
@@ -34,7 +35,45 @@ commands:
 See pbxproj <command> --help, for more information about a specific command.
 ```
 
+## Show information
+
+You can query the project information using the `show` subcommand
+
+```
+usage:
+    pbxproj show [options] <project>
+    pbxproj show [options] (--target <target>...) <project> [(-s | --source-files) | (-H | --header-files) | (-r | --resource-files) | (-f | --framework-files)]
+
+positional arguments:
+    <project>                      Project path to the .xcodeproj folder.
+
+generic options:
+    -h, --help                      This message.
+    -t, --target <target>           Target name to be modified. If there is no target specified, all targets are used.
+    -b, --backup                    Creates a backup before start processing the command.
+
+target options:
+    -s, --source-files              Show the source files attached to the target
+    -r, --resource-files            Show the resource files attached to the target
+    -f, --framework-files           Show the library files attached to the target
+    -H, --header-files              Show the header files attached to the target
+    -c, --configurations            Show the configurations attached to the target
+```
+
+Only providing the `<project>` will provide the most basic information as targets available, the configurations, product name and file type counts.
+
+When providing a `--target` name, you can choose what information to display. 
+
+Use:
+
+* `--source-files` to list all source files of the given target(s).
+* `--resource-files` to list all resource files of the given target(s).
+* `--header-files` to list all source files of the given target(s).
+* `--frameworks-files` to list all source files of the given target(s).
+* `--configurations` to list all configurations of the given target(s).
+
 ## File manipulation
+
 You can add or delete files using the `file` subcommand. 
 
 ```
@@ -45,6 +84,7 @@ usage:
                                             [(--sign-on-copy | -s)]
                                             [(--ignore-unknown-types | -i)]
                                             [(--no-create-build-files | -C)]
+                                            [(--header-scope <scope> | -H <scope>)]
     pbxproj file [options] (--delete | -D) <project> <path>
 
 positional arguments:
@@ -55,7 +95,8 @@ generic options:
     -h, --help                     This message.
     --tree <tree>                  Tree to add the file relative to. Available options: <absolute>, <group>,
                                        SOURCE_ROOT, SDKROOT, DEVELOPER_DIR, BUILT_PRODUCTS_DIR. [default: SOURCE_ROOT]
-    -t, --target <target>          Target name to be modified. If there is no target specified, all targets are modified.
+    -t, --target <target>          Target name(s) to be modified. If there is no target specified, all targets are
+                                       modified.
     -b, --backup                   Creates a backup before start processing the command.
 
 delete options:
@@ -67,6 +108,8 @@ add options:
     -s, --sign-on-copy             Sign frameworks when copied/embedded.
     -i, --ignore-unknown-types     Ignore unknown file types when added.
     -C, --no-create-build-files    Do not create build file phases when adding a file.
+    -H, --header-scope <scope>     Add header file using the given scope. Available options: public or private, project. 
+                                       [default: project]
 ```
 
 `--target` and `--tree` affect where the file is going to be added or removed from.
@@ -74,6 +117,8 @@ add options:
 To add a file, specify the `<project>`'s path and the file's `<path>` to be added. Some files have special meanings for Xcode, for instance, libraries and frameworks. Such special files, might require some additional flags to achieve the desired beahvior. `--weak` attribute only have effect on libraries and frameworks. `--no-embed` and `--sign-on-copy` only have effects on frameworks.
 
 `--ignore-unknonw-types` and `--no-create-build-files` affect the way the files are added to the project, mostly by avoiding or forcing files to be added.
+
+`--header-scope` allows to add header files as public or private.
 
 `--delete` is mutually exclusive from the add file options and removes the file from the project if the `<path>` matches the path on the project.
 
@@ -95,8 +140,8 @@ generic options:
                                                 might be interpreted as an option and detected as such. Use when a
                                                 flag_value starts with -, like -ObjC
     -h, --help                              This message.
-    -t, --target <target>                   Target name to be modified. If there is no target specified, all targets are
-                                                modified.
+    -t, --target <target>                   Target name(s) to be modified. If there is no target specified, all targets 
+                                                are modified.
     -b, --backup                            Creates a backup before start processing the command.
     -c, --configuration <configuration>     Configuration name to modify the flags. If no configuration name is
                                                 provided, all configurations are affected.
@@ -140,6 +185,7 @@ usage:
                                               [(--sign-on-copy | -s)]
                                               [(--ignore-unknown-types | -i)]
                                               [(--no-create-build-files | -C)]
+                                              [(--header-scope <scope> | -H <scope>)]
     pbxproj folder [options] (--delete | -D) <project> <path> [--tree <tree>]
 
 positional arguments:
@@ -148,7 +194,7 @@ positional arguments:
 
 generic options:
     -h, --help                      This message.
-    -t, --target <target>           Target name to be modified. If there is no target specified, all targets are
+    -t, --target <target>           Target name(s) to be modified. If there is no target specified, all targets are
                                         modified.
     -b, --backup                    Creates a backup before start processing the command.
 
@@ -167,6 +213,8 @@ add options:
     -s, --sign-on-copy              Sign frameworks when copied/embedded.
     -i, --ignore-unknown-types      Ignore unknown file types when added.
     -C, --no-create-build-files     Do not create build file phases when adding a file.
+    -H, --header-scope <scope>      Add header file using the given scope. Available options: public or private, project.
+                                       [default: project]
 ```
 
 Most options are inherit from the `file` subcommand, as they are used when a file is processed.
