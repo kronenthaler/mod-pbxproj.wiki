@@ -42,7 +42,11 @@ You can query the project information using the `show` subcommand
 ```
 usage:
     pbxproj show [options] <project>
-    pbxproj show [options] (--target <target>...) <project> [(-s | --source-files) | (-H | --header-files) | (-r | --resource-files) | (-f | --framework-files)]
+    pbxproj show [options] (--target <target>...) <project> [(-s | --source-files) |
+                                                             (-H | --header-files) |
+                                                             (-r | --resource-files) |
+                                                             (-f | --framework-files) |
+                                                             (--build-phase-files <build_phase_type>)]
 
 positional arguments:
     <project>                      Project path to the .xcodeproj folder.
@@ -58,6 +62,7 @@ target options:
     -f, --framework-files           Show the library files attached to the target
     -H, --header-files              Show the header files attached to the target
     -c, --configurations            Show the configurations attached to the target
+    -B, --build-phase-files <type>  Show the files associated to the build phase of the given type.
 ```
 
 Only providing the `<project>` will provide the most basic information as targets available, the configurations, product name and file type counts.
@@ -71,6 +76,7 @@ Use:
 * `--header-files` to list all source files of the given target(s).
 * `--frameworks-files` to list all source files of the given target(s).
 * `--configurations` to list all configurations of the given target(s).
+* `--build-phase-files <build-false-type>` to list all files of a specific build phase type. Useful, to list build phases not considered on the aliases above.
 
 ## File manipulation
 
