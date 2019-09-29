@@ -24,7 +24,7 @@
   	
   * [Flags](./flags)
     
-    * Flags](./flags#flags)
+    * [Flags](./flags#flags)
       
       * [Compiler flags](./flags#compiler-flags)
       
