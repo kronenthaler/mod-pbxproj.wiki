@@ -20,7 +20,7 @@
 		* [Remove files by ID](./files#remove-files-by-id)
 		* [Remove files by path](./files#remove-files-by-path)
   * [Flags](./flags)
-    *  [Flags](./flags#flags)
+    * [Flags](./flags#flags)
       * [Compiler flags](./flags#compiler-flags)
       * [Linker flags](./flags#linker-flags)
       * [Per-file flags](./flags#per-file-flags)
