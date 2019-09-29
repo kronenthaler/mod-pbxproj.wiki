@@ -21,7 +21,31 @@ This method contains the following optional parameters:
   * `code_sign_on_copy`: Boolean, force the framework to be code signed when copied to the final app.
   * `header_scope`: HeaderScope constant, allows to add headers as public or private. Use `HeaderScope.PUBLIC`, `HeaderScope.PRIVATE` or `HeaderScope.PROJECT` (default).
 
+### Add files with unknown extensions
+
+Sometimes your project will be adding files with extensions that are not familiar to most xcode projects, for instance, new video or audio formats, or external components that are new Xcode's features.
+
+In many cases, you don't need to wait for this project to add support of them. If your file only needs to be treated as a resource, or as a compiled code (e.g. it doesn't need to be added to any special project section), you can simply do the following in your project's script
+
+```
+ProjectFiles._FILE_TYPES[<ext>] = (<type>, <phase>)
+```
+
+Where:
+
+* `ext` is the extension of your file, including the `.`. e.g. `u'.wav'`
+* `type` is the Xcode given type. E.g. `u'audio.wav'`. To know exactly what type you should provide, add the file type manually in Xcode and diff against the `PBXFileReference` phase, `lastKnownFileType` entry.
+* `phase` is the phase where the file needs to be added to. Normally, you want to default to `PBXResourcesBuildPhase` and simply copy it as a resource.
+
+You can add any amount of extra entries this way. 
+
+In cases, where the file type requires additional actions, other than simply add it to a given phase, please open an issue providing the following information:
+
+* A sample, blank project with no files in it.
+* A sample project with the file properly inserted by Xcode.
+
 ## Add a library/framework
+
 Libraries and Frameworks are the second most common assets added to a project. They are special files, they might have special requirements (minimum version to work, other system frameworks, etc). Also they have 2 types, system frameworks and 3rd party frameworks.
 
 To add a system framework:
@@ -91,6 +115,7 @@ This method contains the following optional parameters:
 	* `embed_framework`: Boolean, when a framework is being added, embed the binary in the final app.
 	* `code_sign_on_copy`: Boolean, force the framework to be code signed when copied to the final app.
 	
+
 Pbxproj will open the given project, will find the products of that project and will link any framework/library and copy any bundle product automatically.
 If you don't want to link/copy the products at the moment, you can use the `FileOption.create_build_files` set to `False`.
 
