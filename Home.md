@@ -23,22 +23,14 @@
   	* [Add another xcodeproj as dependency](./files#add-xcodeproj)
   	
   * [Flags](./flags)
-    
-    * [Flags](./flags#flags)
-      
-      * [Compiler flags](./flags#compiler-flags)
-      
-      * [Linker flags](./flags#linker-flags)
-      
-      * [Per-file flags](./flags#per-file-flags)
-      
+      *  [Flags](./flags#flags)
+        * [Compiler flags](./flags#compiler-flags)
+        * [Linker flags](./flags#linker-flags)
+        * [Per-file flags](./flags#per-file-flags)
       * [Run Script](./flags#run-script)
-      
       * [Search paths](./flags#search-paths)
-      
         * [Header search paths](./flags#header-search-paths)
         * [Framework search paths](./flags#framework-search-paths)
         * [Library search paths](./flags#library-search-paths)
-      
-            * [Add code sign](./flags#add-code-sign)
+      * [Add code sign](./flags#add-code-sign)
 * [Deprecations](./Deprecations)
